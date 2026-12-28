@@ -6,7 +6,7 @@ A dinner assistant that remembers the family. Rina tells it once that Adam is al
 mushrooms. From then on it suggests dinners from her own recipe list, in the time she has, without repeating what the
 family ate in the last week.
 
-Homework in the **AI Agents** course: long-term memory and tools. By Liat Lahiani.
+Homework in the **AI Agents** course: long-term memory and tools. By ליאת לחיני.
 
 > This is a separate, second version of the exercise. It has its own repository and its own database schema,
 > `dinner_homework_v2`. The lecturer's name, `dinner_homework`, already holds the first version's data, and running the
