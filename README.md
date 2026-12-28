@@ -115,6 +115,10 @@ outputs are in the [notebook](Dinner_Memory.ipynb).
 `dinner_agent.py`; it needs both files side by side, and passes in the repository.
 **Bonus:** PASS.
 
+The memory table in Supabase after T8:
+
+![The store table in Supabase after T8](screenshots/supabase_after_T8.png)
+
 ## Bonus
 
 "What do you know about us?" shows everything that is saved about the family. "Forget that Tom dislikes mushrooms"
