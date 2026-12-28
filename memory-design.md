@@ -137,3 +137,16 @@ without asking a model to interpret text.
 Nothing runs after the conversation ends. In class, `reflect` summarized the last conversation. Here
 every useful fact is stated explicitly and saved at that moment, and a summary could store a
 suggestion as if it had been eaten.
+
+## 9. What changed while building
+
+- **The last check on the answer.** The design relied on `find_recipes` to return only safe dishes, but nothing stopped the
+  model from naming another recipe in its text. A `check_answer` node was added. It compares the names in the answer with
+  what the tools returned in this turn.
+- **Clauses instead of sentences.** The check that a dinner was really eaten first judged whole sentences. "We made the pasta
+  last night, what can I make now?" ends with a question mark, so a true report would have been refused. The text is now
+  split at commas too.
+- **Peanuts and nuts.** Both block the same recipes, but they keep separate keys (`adam:peanuts`, `adam:nuts`). With one
+  shared key, clearing one of them would have removed the other.
+
+The namespaces, the keys and the values did not change.

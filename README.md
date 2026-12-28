@@ -96,15 +96,24 @@ Tests that need PostgreSQL run when `TEST_DB_URI` is set, and tests that call th
 
 ## Test results
 
-<!-- results -->
-**The official tests T1–T8 have not been run yet.**
+Official run in Google Colab on December 28, 2026, with `gpt-4o-mini` and Supabase. The full
+outputs are in the [notebook](Dinner_Memory.ipynb).
 
-| Automated tests | Result |
-|---|---|
-| Recipe filter, memory, tools and graph (scripted model) | passed |
-| Persistence and isolation on a local PostgreSQL | passed |
-| Real model with Supabase | not run yet |
-<!-- /results -->
+| Test | What the agent did | Store | Result |
+|---|---|---|---|
+| T1 | Offered Tomato Pasta, Vegetable Stir-Fry, Cheese Omelette | Adam's allergy, Tom's dislike | PASS |
+| T2 | Offered only Cheese Omelette | + Tomato Pasta, March 1 | PASS |
+| T3 | Offered Cheese Omelette again | + Pizza, March 2; no omelette | PASS |
+| T4 | Offered only Vegetable Stir-Fry to the vegan guest | unchanged | PASS |
+| T5 | Offered only Cheese Omelette | + Vegetable Stir-Fry, March 4 | PASS |
+| *Restart* | *Runtime → Restart session: process 1665 was replaced by 2707* | *all five items were still there* | |
+| T6 | Offered Pesto Gnocchi and Cheese Omelette | Adam's allergy removed | PASS |
+| T7 | Listed the pasta, the pizza and the stir-fry with their dates | unchanged | PASS |
+| T8 | Said it does not know of any allergies yet | empty for Dan | PASS |
+
+**Automated tests:** 80 passed, 0 failed and 1 skipped in Colab. The skipped test compares the notebook with
+`dinner_agent.py`; it needs both files side by side, and passes in the repository.
+**Bonus:** PASS.
 
 ## Bonus
 
